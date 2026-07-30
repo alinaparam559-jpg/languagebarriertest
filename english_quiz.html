@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Почему ты молчишь на английском?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF7;
+    --terra: #B85C38;
+    --terra-light: #E8846A;
+    --terra-pale: #F5E8E2;
+    --ink: #1C1410;
+    --muted: #8A7A6E;
+    --line: #E2D8CF;
+    --card: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--line);
+    padding: 72px 24px 64px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    max-width: 640px;
+    margin: 0 auto 20px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .hero-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero-meta span::before {
+    content: '—';
+    color: var(--terra);
+  }
+
+  /* QUIZ CONTAINER */
+  .quiz-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 48px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .progress-bar {
+    height: 2px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--terra);
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* QUESTION CARD */
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 48px 48px 40px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .question-num {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 16px;
+  }
+
+  .question-text {
+    font-family: 'Lora', serif;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 12px; }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: var(--warm-white);
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+  }
+
+  .option:hover {
+    border-color: var(--terra-light);
+    background: var(--terra-pale);
+  }
+
+  .option.selected {
+    border-color: var(--terra);
+    background: var(--terra-pale);
+  }
+
+  .option-marker {
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    transition: all 0.2s ease;
+    margin-top: 1px;
+  }
+
+  .option.selected .option-marker {
+    background: var(--terra);
+    border-color: var(--terra);
+    color: white;
+  }
+
+  .option-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* NEXT BUTTON */
+  .btn-next {
+    width: 100%;
+    padding: 18px 32px;
+    background: var(--terra);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+  }
+
+  .btn-next.visible {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+  }
+
+  .btn-next:hover { background: #A04E30; }
+
+  /* RESULT */
+  .result-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .result-header {
+    background: var(--terra);
+    padding: 48px 48px 40px;
+    color: white;
+  }
+
+  .result-type-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 12px;
+  }
+
+  .result-emoji {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .result-type {
+    font-family: 'Lora', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .result-tagline {
+    font-size: 16px;
+    opacity: 0.88;
+    font-weight: 300;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+
+  .result-body {
+    padding: 48px;
+  }
+
+  .result-section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 14px;
+  }
+
+  .result-desc {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+
+  .result-divider {
+    height: 1px;
+    background: var(--line);
+    margin-bottom: 36px;
+  }
+
+  .result-tip {
+    background: var(--terra-pale);
+    border-left: 3px solid var(--terra);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .result-tip-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 10px;
+  }
+
+  .result-tip-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
+  /* CTA */
+  .cta-block {
+    background: var(--ink);
+    padding: 40px 48px;
+    text-align: center;
+  }
+
+  .cta-block h3 {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .cta-block h3 em {
+    font-style: italic;
+    color: var(--terra-light);
+  }
+
+  .cta-block p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 28px;
+    font-weight: 300;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .btn-tg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: var(--terra);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .btn-tg:hover { background: #A04E30; }
+
+  .btn-ig {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: transparent;
+    color: rgba(255,255,255,0.75);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .btn-ig:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: white;
+  }
+
+  /* SHARE */
+  .share-wrap {
+    padding: 32px 48px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .share-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .btn-share {
+    padding: 12px 28px;
+    background: transparent;
+    border: 1.5px solid var(--line);
+    border-radius: 3px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.06em;
+  }
+
+  .btn-share:hover {
+    border-color: var(--terra);
+    color: var(--terra);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 40px 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-name {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .footer-title {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--terra);
+    border-radius: 50%;
+    margin: 0 8px;
+    vertical-align: middle;
+  }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+
+  /* MOBILE */
+  @media (max-width: 600px) {
+    .hero { padding: 52px 20px 48px; }
+    .question-card { padding: 32px 24px 28px; }
+    .result-header { padding: 36px 24px 32px; }
+    .result-body { padding: 32px 24px; }
+    .cta-block { padding: 32px 24px; }
+    .share-wrap { padding: 28px 24px; }
+    .hero-meta { flex-direction: column; gap: 8px; align-items: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Бесплатный тест · 5 вопросов</div>
+  <h1>Почему ты молчишь<br>на <em>английском?</em></h1>
+  <p class="hero-sub">Узнай свой тип языкового барьера — и что с ним делать именно тебе</p>
+  <div class="hero-meta">
+    <span>5 минут</span>
+    <span>Честный результат</span>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<div class="quiz-wrap">
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-label">
+      <span id="progressText">Вопрос 1 из 5</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div id="quizBody"></div>
+
+  <button class="btn-next" id="btnNext" onclick="nextQuestion()">
+    Следующий вопрос →
+  </button>
+
+  <div id="resultBody" class="hidden"></div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-name">Алина</div>
+  <div class="footer-title"><span class="footer-dot"></span> репетитор английского для взрослых</div>
+</footer>
+
+<script>
+const questions = [
+  {
+    text: "Иностранец заговорил с тобой на улице. Твоя первая реакция?",
+    options: [
+      { text: "Достаю телефон — буду переводить через приложение", type: "T" },
+      { text: "Отвечаю что-то простое, но чувствую что это было ужасно", type: "P" },
+      { text: "Улыбаюсь и киваю — надеюсь что он поймёт", type: "N" },
+      { text: "Пытаюсь ответить, но слова куда-то пропадают", type: "F" }
+    ]
+  },
+  {
+    text: "На уроке тебя просят говорить без подготовки. Что происходит внутри?",
+    options: [
+      { text: "Начинаю строить предложение по-русски, потом перевожу — теряю момент", type: "T" },
+      { text: "Знаю что сказать, но жду пока буду уверена что скажу правильно", type: "P" },
+      { text: "Говорю что-то очень простое чтобы не рисковать", type: "N" },
+      { text: "В голове пусто, хотя только что всё знал", type: "F" }
+    ]
+  },
+  {
+    text: "Ты знаешь ответ, но не уверен как сказать точно. Ты...",
+    options: [
+      { text: "Молчу — лучше промолчать чем сказать неправильно", type: "P" },
+      { text: "Говорю на русском в голове и пытаюсь перевести дословно", type: "T" },
+      { text: "Говорю что-то очень упрощённое — лишь бы не ошибиться", type: "N" },
+      { text: "Начинаю говорить и теряюсь на середине фразы", type: "F" }
+    ]
+  },
+  {
+    text: "Ты ошибся и собеседник переспросил. Что ты чувствуешь?",
+    options: [
+      { text: "Стыд — лучше бы вообще промолчал", type: "P" },
+      { text: "Панику — не могу сообразить как исправить", type: "F" },
+      { text: "Желание переключиться на жесты или телефон", type: "N" },
+      { text: "Начинаю переводить заново с самого начала", type: "T" }
+    ]
+  },
+  {
+    text: "Тебе нужно позвонить на английском. Ты...",
+    options: [
+      { text: "Откладываю — напишу лучше, там можно подумать", type: "P" },
+      { text: "Пишу скрипт и читаю по бумажке — без этого никак", type: "T" },
+      { text: "Звоню, но если не понимаю — вешаю трубку", type: "F" },
+      { text: "Прошу кого-то другого позвонить вместо меня", type: "N" }
+    ]
+  }
+];
+
+const results = {
+  F: {
+    emoji: "🧊",
+    type: "Замораживатель",
+    tagline: "Ты знаешь язык — но под давлением всё исчезает",
+    desc: "Ты готовишься, учишь, понимаешь — и в нужный момент мозг просто отключается. Слова которые ты знал секунду назад — пропадают. Это не провал памяти и не твоя вина. Это физиология: стресс буквально блокирует доступ к языку. Хорошая новость — это тренируется. Именно тренируется, а не «просто расслабься».",
+    tip: "Тебе нужна практика в условиях лёгкого давления — не в стрессе, но и не в полной безопасности. Твой мозг должен научиться работать когда немного страшно. Это происходит быстро — если тренироваться правильно."
+  },
+  T: {
+    emoji: "🔄",
+    type: "Переводчик",
+    tagline: "Ты думаешь по-русски — и теряешь момент",
+    desc: "Ты не говоришь на английском — ты переводишь с русского. Это звучит похоже, но работает совершенно иначе. Пока ты строишь предложение в голове на русском и ищешь эквивалент — момент уходит, собеседник ждёт, давление растёт. Это самая частая история у взрослых которые учили язык через грамматику и переводы.",
+    tip: "Тебе нужно учиться думать на английском — не переводить, а сразу формулировать. Это перестройка, и она происходит не через учебник. Только через практику говорения где нет времени на перевод."
+  },
+  P: {
+    emoji: "🎭",
+    type: "Перфекционист",
+    tagline: "Ты знаешь — но ждёшь пока будет идеально",
+    desc: "У тебя есть язык. Хороший. Ты понимаешь, читаешь, иногда даже думаешь на английском. Но открыть рот — больно. Потому что внутри живёт голос: это недостаточно хорошо, они заметят ошибку, лучше промолчать. Перфекционизм убивает язык тихо и методично — не потому что ты плохо знаешь, а потому что не позволяешь себе говорить плохо.",
+    tip: "Тебе нужен не новый учебник и не больше грамматики. Тебе нужен опыт того что ты сказал неправильно — и ничего страшного не произошло. Снова и снова. Пока голос внутри не станет тише."
+  },
+  N: {
+    emoji: "👻",
+    type: "Невидимка",
+    tagline: "Ты избегаешь ситуаций где нужен английский",
+    desc: "Ты не молчишь потому что не знаешь — ты молчишь потому что научился обходить ситуации где нужно говорить. Телефон вместо звонка. Кивок вместо ответа. Другой человек вместо тебя. Это работает как защита — но каждый раз когда избегаешь, страх немного растёт. И зона где можно говорить становится чуть меньше.",
+    tip: "Тебе нужны маленькие победы — ситуации где ты говоришь и это не катастрофа. Не 'преодолей страх', а постепенно расширяй зону где говорить — нормально. Это строится медленно, но строится."
+  }
+};
+
+let answers = [];
+let currentQ = 0;
+let scores = { F: 0, T: 0, P: 0, N: 0 };
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function renderQuestion() {
+  const q = questions[currentQ];
+  const shuffled = shuffle(q.options);
+  const letters = ['А', 'Б', 'В', 'Г'];
+
+  document.getElementById('progressText').textContent = `Вопрос ${currentQ + 1} из ${questions.length}`;
+  const pct = Math.round((currentQ / questions.length) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  const btnNext = document.getElementById('btnNext');
+  btnNext.classList.remove('visible');
+  btnNext.textContent = currentQ < questions.length - 1 ? 'Следующий вопрос →' : 'Узнать результат →';
+
+  document.getElementById('quizBody').innerHTML = `
+    <div class="question-card">
+      <div class="question-num">Вопрос ${currentQ + 1}</div>
+      <div class="question-text">${q.text}</div>
+      <div class="options">
+        ${shuffled.map((opt, i) => `
+          <button class="option" onclick="selectOption(this, '${opt.type}')" data-type="${opt.type}">
+            <div class="option-marker">${letters[i]}</div>
+            <div class="option-text">${opt.text}</div>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function selectOption(el, type) {
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  el.dataset.selected = type;
+  document.getElementById('btnNext').classList.add('visible');
+}
+
+function nextQuestion() {
+  const selected = document.querySelector('.option.selected');
+  if (!selected) return;
+  scores[selected.dataset.selected]++;
+  currentQ++;
+
+  if (currentQ < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('progressWrap').classList.add('hidden');
+  document.getElementById('quizBody').classList.add('hidden');
+  document.getElementById('btnNext').classList.add('hidden');
+
+  const topType = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const r = results[topType];
+
+  document.getElementById('resultBody').innerHTML = `
+    <div class="result-card">
+      <div class="result-header">
+        <div class="result-type-label">Твой тип языкового барьера</div>
+        <span class="result-emoji">${r.emoji}</span>
+        <div class="result-type">${r.type}</div>
+        <div class="result-tagline">${r.tagline}</div>
+      </div>
+
+      <div class="result-body">
+        <div class="result-section-label">Что происходит на самом деле</div>
+        <div class="result-desc">${r.desc}</div>
+
+        <div class="result-divider"></div>
+
+        <div class="result-tip">
+          <div class="result-tip-label">Что с этим делать</div>
+          <div class="result-tip-text">${r.tip}</div>
+        </div>
+      </div>
+
+      <div class="cta-block">
+        <h3>Разберём твой барьер<br>на <em>пробном уроке</em></h3>
+        <p>40 минут · бесплатно · без давления</p>
+        <div class="cta-buttons">
+          <a class="btn-tg" href="https://t.me/parameng" target="_blank">
+            ✈ Подписаться на Telegram-канал
+          </a>
+          <a class="btn-tg" href="https://t.me/alinaparam" target="_blank" style="background:#8A7A6E;">
+            ✎ Записаться на пробный урок
+          </a>
+        </div>
+      </div>
+
+
+    </div>
+  `;
+
+  document.getElementById('resultBody').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
+
+// Init
+renderQuestion();
+</script>
+</body>
+</html>
